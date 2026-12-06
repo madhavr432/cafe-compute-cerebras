@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Shield AI — Report Scam</title>
+  <meta name="description" content="Report suspicious QR codes, fake payments, and phishing links to help strengthen community threat intelligence.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="cyber-grid-overlay"></div>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo-container" id="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <span class="logo-text">QR Shield<span>AI</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navbar-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="scanner.html">Scan</a></li>
+          <li><a href="history.html">History</a></li>
+          <li><a href="report.html" class="active">Report Scam</a></li>
+          <li><a href="about.html">Security Center</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle-btn" id="theme-switcher" aria-label="Toggle visual theme" title="Switch Theme"></button>
+        <a href="login.html" class="nav-auth-btn" id="nav-auth-btn">Sign in</a>
+        <button class="mobile-menu-btn" aria-label="Toggle navigation menu" id="mobile-hamburger">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Layout -->
+  <main class="container page-container fade-in">
+    <div class="page-header">
+      <span class="eyebrow">Community Threat Intelligence</span>
+      <h1>Report a Scam</h1>
+      <p>Submit fraudulent URLs, fake payment handles, or suspicious QR codes to help protect other users.</p>
+    </div>
+
+    <div class="scanner-grid">
+      <!-- Left Column: Form -->
+      <div class="scanner-left">
+        <div class="glass-card form-card">
+          <form id="report-scam-form" novalidate>
+            <div class="form-group">
+              <label for="scam-url">Malicious URL / Payee Address</label>
+              <input type="text" class="form-control" id="scam-url" placeholder="e.g. http://paypal-security-login.xyz or upi://pay?pa=..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="scam-reason">Scam Classification</label>
+              <select class="form-control" id="scam-reason" required>
+                <option value="" disabled selected>Select category...</option>
+                <option value="Phishing Website">Phishing Website (Login Impersonation)</option>
+                <option value="Fake Payment QR">Fake Payment QR (Fake Stores)</option>
+                <option value="UPI Fraud">UPI VPA Spoofing (Unauthorized Transfers)</option>
+                <option value="Dangerous WiFi Network">Unsecured WiFi Hotspot</option>
+                <option value="Malware Distribution">Malware Download Portal</option>
+                <option value="Other Scam">Other Social Engineering Trick</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="scam-desc">Incident Description</label>
+              <textarea class="form-control" id="scam-desc" placeholder="Describe the scam details (e.g. 'Scanned in a restaurant, requests high payment amount' or 'Impersonates Amazon login screen')" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Attach Screenshot / QR Image (Optional)</label>
+              <div class="file-drop-area" id="report-drop-area">
+                <div class="file-drop-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                </div>
+                <div class="file-drop-text">Drag screenshot image here or <span>browse files</span></div>
+                <input type="file" id="report-file" accept="image/*" style="display: none;">
+              </div>
+
+              <div class="file-drop-preview" id="report-preview-container">
+                <img src="" id="report-preview-img" class="file-preview-img" alt="Attached Scan">
+                <div class="file-preview-details">
+                  <div class="file-preview-name" id="report-preview-name">screenshot.png</div>
+                  <div class="file-preview-size" id="report-preview-size">0 KB</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 26px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                Submit Incident Report
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Local reports log list -->
+      <div class="scanner-right">
+        <div class="checklist-title" style="margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Your Filed Reports
+        </div>
+
+        <div id="user-reports-list" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="empty-state" style="padding: 36px 20px;">
+            <h3>No Reports Filed Yet</h3>
+            <p>Any malicious links or payment scams you report will be cataloged here for threat tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+        <span><strong>QR Shield AI</strong> — Think Before You Scan.</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="scanner.html">Scan</a></li>
+        <li><a href="about.html">Security Center</a></li>
+        <li><a href="report.html">Report Scam</a></li>
+        <li><a href="history.html">History</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/report.js"></script>
+</body>
+</html>
